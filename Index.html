@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>מונדיאל 2026</title>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+import{getDatabase,ref,set,onValue}from"https://www.gstatic.com/firebasejs/12.14.0/firebase-database.js";
+const cfg={apiKey:"AIzaSyDkPolHopN3AE9E3JJYnN2DEeOe7sCh91M",authDomain:"mundial2026-25f2b.firebaseapp.com",databaseURL:"https://mundial2026-25f2b-default-rtdb.firebaseio.com",projectId:"mundial2026-25f2b",storageBucket:"mundial2026-25f2b.firebasestorage.app",messagingSenderId:"1006039149684",appId:"1:1006039149684:web:ed4d942cc87ff6a630b521"};
+const app=initializeApp(cfg);
+const db=getDatabase(app);
+window.DB=db;window.RF=ref;window.ST=set;window.OV=onValue;
+document.dispatchEvent(new Event("fbReady"));
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#f0f0f0;font-family:'Segoe UI',Arial,sans-serif;direction:rtl;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+#app{max-width:520px;margin:0 auto;min-height:100vh}
+.view{display:none}.view.active{display:block}
+.hero{background:linear-gradient(135deg,#0f2a0f,#0a0a1a 60%,#1a0a2a);padding:36px 20px 28px;text-align:center;border-bottom:1px solid #1a1a1a}
+.hero-trophy{font-size:58px;margin-bottom:6px}
+.hero-title{font-size:34px;font-weight:800;background:linear-gradient(90deg,#ffd700,#4ade80,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+.hero-sub{color:#666;font-size:14px}
+.card{background:#111;border-radius:16px;padding:24px;margin:20px;border:1px solid #222}
+.label{color:#777;font-size:13px;margin-bottom:8px}
+input[type=text],input[type=password]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #2a2a2a;background:#1a1a1a;color:#fff;font-size:16px;margin-bottom:14px;outline:none}
+.btn-p{width:100%;padding:13px;border-radius:10px;border:none;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;font-size:16px;font-weight:700;margin-bottom:10px;cursor:pointer}
+.btn-s{width:100%;padding:12px;border-radius:10px;border:1px solid #2a2a2a;background:#1a1a1a;color:#ccc;font-size:14px;margin-bottom:8px;cursor:pointer}
+.btn-g{width:100%;padding:11px;border-radius:10px;border:1px solid #1e1e1e;background:transparent;color:#555;font-size:13px;cursor:pointer}
+.btn-w{flex:1;padding:12px;border-radius:10px;border:none;background:#128c7e;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.btn-sv{flex:1;padding:12px;border-radius:10px;border:1px solid #2a2a2a;background:#1a1a1a;color:#ccc;font-size:14px;cursor:pointer}
+.divider{height:1px;background:#1e1e1e;margin:16px 0}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #161616;background:#0d0d0d;position:sticky;top:0;z-index:100}
+.btn-back{background:none;border:none;color:#4ade80;font-size:15px;padding:6px 10px;cursor:pointer}
+.page-title{font-size:17px;font-weight:700;color:#f0f0f0}
+.stage-bar{display:flex;overflow-x:auto;gap:8px;padding:10px 14px;border-bottom:1px solid #161616;background:#0d0d0d;scrollbar-width:none}
+.stage-bar::-webkit-scrollbar{display:none}
+.stage-btn{flex-shrink:0;padding:6px 13px;border-radius:20px;border:none;font-size:12px;font-weight:600;background:#1a1a1a;color:#888;cursor:pointer}
+.stage-btn.active{background:#4ade80;color:#000}
+.content{padding:4px 12px 110px}
+.date-hdr{color:#ffd700;font-size:12px;font-weight:700;padding:14px 4px 6px;border-bottom:1px solid #1a1a1a;margin-bottom:8px}
+.match-card{background:#111;border-radius:14px;padding:12px 10px 10px;margin-bottom:10px;border:2px solid #222}
+.match-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.gbadge{border-radius:20px;padding:3px 10px;font-size:10px;font-weight:700;color:#000}
+.mtime{font-size:11px;color:#666}
+.mtime.lk{color:#ef4444}
+.choices{display:flex;gap:6px}
+.cbtn{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 4px 8px;border-radius:10px;border:2px solid #2a2a2a;background:#161616;gap:3px;position:relative;cursor:pointer}
+.cbtn:disabled{cursor:not-allowed}
+.cflag{font-size:26px;line-height:1}
+.cname{font-size:11px;font-weight:700;color:#e0e0e0;text-align:center;line-height:1.2;word-break:break-word;max-width:72px}
+.clabel{font-size:10px;color:#888;margin-top:2px}
+.ccheck{position:absolute;top:3px;left:4px;font-size:12px}
+.cbtn.sel{background:#1e3a8a;border-color:#60a5fa}
+.cbtn.ok{background:#14532d;border-color:#4ade80}
+.cbtn.err{background:#7f1d1d;border-color:#f87171}
+.rrow{text-align:center;margin-top:8px;font-size:12px}
+.rok{color:#4ade80}.rerr{color:#f87171}
+.lknote{text-align:center;margin-top:6px;font-size:11px;color:#ef4444}
+.save-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:flex;gap:8px;padding:10px 14px;background:#0d0d0d;border-top:1px solid #161616;z-index:99}
+.ldr{padding:12px 16px 80px}
+.lrow{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;margin-bottom:8px;border:1px solid #1a1a1a}
+.lrank{font-size:22px;min-width:36px}
+.linfo{flex:1}
+.lname{font-weight:700;color:#f0f0f0;font-size:15px}
+.lsub{font-size:11px;color:#666;margin-top:2px}
+.lscore{text-align:center}
+.snum{color:#4ade80;font-weight:800;font-size:22px}
+.stot{color:#555;font-size:13px}
+.slbl{font-size:10px;color:#555}
+.adm{padding:12px 16px 80px}
+.arow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1a1a1a}
+.ainfo{flex:1;min-width:0}
+.ateams{font-size:12px;color:#ccc;line-height:1.3}
+.ameta{font-size:10px;color:#555;margin-top:2px}
+.abtns{display:flex;gap:4px;flex-shrink:0}
+.obtn{width:38px;height:38px;border-radius:8px;border:none;font-size:13px;font-weight:700;background:#2a2a2a;color:#aaa;cursor:pointer}
+.obtn.sel{background:#4ade80;color:#000}
+.toast{position:fixed;top:65px;left:50%;transform:translateX(-50%);background:#166534;color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:600;z-index:999;white-space:nowrap;display:none}
+.toast.show{display:block}
+.spin{text-align:center;padding:40px;color:#555;font-size:14px}
+</style>
+</head>
+  <body>
+<div id="app">
+<div class="toast" id="toast"></div>
+<div class="view" id="view-home">
+  <div class="hero">
+    <div class="hero-trophy">🏆</div>
+    <h1 class="hero-title">מונדיאל 2026</h1>
+    <p class="hero-sub">ניחוש תוצאות · תחרות חברים</p>
+  </div>
+  <div class="card">
+    <p class="label">שם המשתתף</p>
+    <input type="text" id="name-input" placeholder="הכנס את שמך..." maxlength="30"/>
+    <button class="btn-p" onclick="enterName()">⚽ כניסה לניחושים</button>
+    <div class="divider"></div>
+    <button class="btn-s" onclick="showView('leaderboard')">📊 טבלת מובילים</button>
+    <button class="btn-g" onclick="showView('admin')">🔐 עדכון תוצאות (מנהל)</button>
+  </div>
+  <p style="text-align:center;color:#333;font-size:12px;padding:16px">ניחושים ננעלים שעה לפני כל משחק</p>
+</div>
+<div class="view" id="view-predict">
+  <div class="top-bar">
+    <button class="btn-back" onclick="showView('home')">← חזרה</button>
+    <div style="text-align:center">
+      <div class="page-title" id="pu"></div>
+      <div style="font-size:11px;color:#4ade80" id="pc"></div>
+    </div>
+    <button class="btn-back" onclick="showView('leaderboard')">📊</button>
+  </div>
+  <div class="stage-bar" id="stage-bar"></div>
+  <div class="content" id="mc"></div>
+  <div class="save-bar">
+    <button class="btn-sv" onclick="savePreds()">💾 שמור</button>
+    <button class="btn-w" onclick="sendWA()">📤 שלח למנהל</button>
+  </div>
+</div>
+<div class="view" id="view-leaderboard">
+  <div class="top-bar">
+    <button class="btn-back" onclick="showView('home')">← חזרה</button>
+    <h2 class="page-title">📊 טבלת מובילים</h2>
+    <div style="width:60px"></div>
+  </div>
+  <div class="ldr" id="lc"></div>
+</div>
+<div class="view" id="view-admin">
+  <div class="top-bar">
+    <button class="btn-back" onclick="showView('home')">← חזרה</button>
+    <h2 class="page-title">🔐 ניהול תוצאות</h2>
+    <div style="width:60px"></div>
+  </div>
+  <div class="adm" id="ac">
+    <div class="card">
+      <p class="label">סיסמת מנהל</p>
+      <input type="password" id="ap" placeholder="הכנס סיסמה..."/>
+      <button class="btn-p" onclick="adminLogin()">כניסה</button>
+    </div>
+  </div>
+</div>
+</div>
+    <script>
+const GC={A:"#FF6B35",B:"#e8a838",C:"#22c55e",D:"#3b82f6",E:"#a855f7",F:"#ec4899",G:"#14b8a6",H:"#f97316",I:"#06b6d4",J:"#84cc16",K:"#f43f5e",L:"#8b5cf6"};
+const FL={"קטאר":"🇶🇦","שווייץ":"🇨","ברזיל":"🇧🇷","מרוקו":"🇲🇦","האיטי":"🇭","סקוטלנד":"🏴","אוסטרליה":"🇦🇺","טורקיה":"🇹🇷","גרמניה":"🇩🇪","קוראסאו":"🇨🇼","הולנד":"🇳🇱","יפן":"🇯🇵","חוף השנהב":"🇨🇮","אקוודור":"🇪🇨","שוודיה":"🇸🇪","תוניסיה":"🇹🇳","ספרד":"🇪🇸","כף ורדה":"🇨🇻","בלגיה":"🇧🇪","מצרים":"🇪🇬","סעודיה":"🇸🇦","אורוגוואי":"🇺🇾","איראן":"🇮🇷","ניו זילנד":"🇳🇿","צרפת":"🇫🇷","סנגל":"🇸","עיראק":"🇮🇶","נורבגיה":"🇳🇴","ארגנטינה":"🇦🇷","אלג'יריה":"🇩🇿","אוסטריה":"🇦🇹","ירדן":"🇯🇴","פורטוגל":"🇵🇹","קונגו":"🇨","אנגליה":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","קרואטיה":"🇭🇷","גאנה":"🇬🇭","פנמה":"🇵🇦","אוזבקיסטן":"🇺","קולומביה":"🇨🇴","מקסיקו":"🇲🇽","ד. אפריקה":"🇿🇦","ד. קוריאה":"🇰🇷","צ'כיה":"🇨","קנדה":"🇨🇦","בוסניה":"🇧🇦","ארה\"ב":"🇺🇸","פרגוואי":"🇵🇾"};
+function F(t){return FL[t]||"🏳️";}
+const MATCHES=[
+{id:3,date:"2026-06-13",ko:"2026-06-13T18:00:00Z",g:"B",t1:"קטאר",t2:"שווייץ",v:"סנטה קלרה"},
+{id:4,date:"2026-06-13",ko:"2026-06-13T21:00:00Z",g:"C",t1:"ברזיל",t2:"מרוקו",v:"ניו ג'רזי"},
+{id:5,date:"2026-06-14",ko:"2026-06-14T00:00:00Z",g:"C",t1:"האיטי",t2:"סקוטלנד",v:"פוקסבורו"},
+{id:6,date:"2026-06-14",ko:"2026-06-14T04:00:00Z",g:"D",t1:"אוסטרליה",t2:"טורקיה",v:"ונקובר"},
+{id:7,date:"2026-06-14",ko:"2026-06-14T17:00:00Z",g:"E",t1:"גרמניה",t2:"קוראסאו",v:"יוסטון"},
+{id:8,date:"2026-06-14",ko:"2026-06-14T20:00:00Z",g:"F",t1:"הולנד",t2:"יפן",v:"ארלינגטון"},
+{id:9,date:"2026-06-14",ko:"2026-06-14T23:00:00Z",g:"E",t1:"חוף השנהב",t2:"אקוודור",v:"פילדלפיה"},
+{id:10,date:"2026-06-15",ko:"2026-06-15T02:00:00Z",g:"F",t1:"שוודיה",t2:"תוניסיה",v:"מונטריי"},
+{id:11,date:"2026-06-15",ko:"2026-06-15T16:00:00Z",g:"H",t1:"ספרד",t2:"כף ורדה",v:"אטלנטה"},
+{id:12,date:"2026-06-15",ko:"2026-06-15T19:00:00Z",g:"G",t1:"בלגיה",t2:"מצרים",v:"סיאטל"},
+{id:13,date:"2026-06-15",ko:"2026-06-15T22:00:00Z",g:"H",t1:"סעודיה",t2:"אורוגוואי",v:"מיאמי"},
+{id:14,date:"2026-06-16",ko:"2026-06-16T01:00:00Z",g:"G",t1:"איראן",t2:"ניו זילנד",v:"אינגלווד"},
+{id:15,date:"2026-06-16",ko:"2026-06-16T19:00:00Z",g:"I",t1:"צרפת",t2:"סנגל",v:"ניו ג'רזי"},
+{id:16,date:"2026-06-16",ko:"2026-06-16T22:00:00Z",g:"I",t1:"עיראק",t2:"נורבגיה",v:"פוקסבורו"},
+{id:17,date:"2026-06-17",ko:"2026-06-17T01:00:00Z",g:"J",t1:"ארגנטינה",t2:"אלג'יריה",v:"קנזס סיטי"},
+{id:18,date:"2026-06-17",ko:"2026-06-17T04:00:00Z",g:"J",t1:"אוסטריה",t2:"ירדן",v:"סנטה קלרה"},
+{id:19,date:"2026-06-17",ko:"2026-06-17T17:00:00Z",g:"K",t1:"פורטוגל",t2:"קונגו",v:"יוסטון"},
+{id:20,date:"2026-06-17",ko:"2026-06-17T20:00:00Z",g:"L",t1:"אנגליה",t2:"קרואטיה",v:"ארלינגטון"},
+{id:21,date:"2026-06-17",ko:"2026-06-17T23:00:00Z",g:"L",t1:"גאנה",t2:"פנמה",v:"טורונטו"},
+{id:22,date:"2026-06-18",ko:"2026-06-18T02:00:00Z",g:"K",t1:"אוזבקיסטן",t2:"קולומביה",v:"מקסיקו סיטי"},
+{id:23,date:"2026-06-18",ko:"2026-06-18T16:00:00Z",g:"A",t1:"צ'כיה",t2:"ד. אפריקה",v:"אטלנטה"},
+{id:24,date:"2026-06-18",ko:"2026-06-18T19:00:00Z",g:"B",t1:"שווייץ",t2:"בוסניה",v:"אינגלווד"},
+{id:25,date:"2026-06-18",ko:"2026-06-18T22:00:00Z",g:"B",t1:"קנדה",t2:"קטאר",v:"ונקובר"},
+{id:26,date:"2026-06-19",ko:"2026-06-19T01:00:00Z",g:"A",t1:"מקסיקו",t2:"ד. קוריאה",v:"זפופן"},
+{id:27,date:"2026-06-19",ko:"2026-06-19T19:00:00Z",g:"D",t1:"ארה\"ב",t2:"אוסטרליה",v:"סיאטל"},
+{id:28,date:"2026-06-19",ko:"2026-06-19T22:00:00Z",g:"C",t1:"סקוטלנד",t2:"מרוקו",v:"פוקסבורו"},
+{id:29,date:"2026-06-20",ko:"2026-06-20T00:30:00Z",g:"C",t1:"ברזיל",t2:"האיטי",v:"פילדלפיה"},
+{id:30,date:"2026-06-20",ko:"2026-06-20T03:00:00Z",g:"D",t1:"טורקיה",t2:"פרגוואי",v:"סנטה קלרה"},
+{id:31,date:"2026-06-20",ko:"2026-06-20T17:00:00Z",g:"F",t1:"הולנד",t2:"שוודיה",v:"יוסטון"},
+{id:32,date:"2026-06-20",ko:"2026-06-20T20:00:00Z",g:"E",t1:"גרמניה",t2:"חוף השנהב",v:"טורונטו"},
+{id:33,date:"2026-06-21",ko:"2026-06-21T00:00:00Z",g:"E",t1:"אקוודור",t2:"קוראסאו",v:"קנזס סיטי"},
+{id:34,date:"2026-06-21",ko:"2026-06-21T04:00:00Z",g:"F",t1:"תוניסיה",t2:"יפן",v:"מונטריי"},
+{id:35,date:"2026-06-21",ko:"2026-06-21T16:00:00Z",g:"H",t1:"ספרד",t2:"סעודיה",v:"אטלנטה"},
+{id:36,date:"2026-06-21",ko:"2026-06-21T19:00:00Z",g:"G",t1:"בלגיה",t2:"איראן",v:"אינגלווד"},
+{id:37,date:"2026-06-21",ko:"2026-06-21T22:00:00Z",g:"H",t1:"אורוגוואי",t2:"כף ורדה",v:"מיאמי"},
+{id:38,date:"2026-06-22",ko:"2026-06-22T01:00:00Z",g:"G",t1:"ניו זילנד",t2:"מצרים",v:"ונקובר"},
+{id:39,date:"2026-06-22",ko:"2026-06-22T17:00:00Z",g:"J",t1:"ארגנטינה",t2:"אוסטריה",v:"ארלינגטון"},
+{id:40,date:"2026-06-22",ko:"2026-06-22T21:00:00Z",g:"I",t1:"צרפת",t2:"עיראק",v:"פילדלפיה"},
+{id:41,date:"2026-06-23",ko:"2026-06-23T00:00:00Z",g:"I",t1:"נורבגיה",t2:"סנגל",v:"ניו ג'רזי"},
+{id:42,date:"2026-06-23",ko:"2026-06-23T03:00:00Z",g:"J",t1:"ירדן",t2:"אלג'יריה",v:"סנטה קלרה"},
+{id:43,date:"2026-06-23",ko:"2026-06-23T17:00:00Z",g:"K",t1:"פורטוגל",t2:"אוזבקיסטן",v:"יוסטון"},
+{id:44,date:"2026-06-23",ko:"2026-06-23T20:00:00Z",g:"L",t1:"אנגליה",t2:"גאנה",v:"פוקסבורו"},
+{id:45,date:"2026-06-23",ko:"2026-06-23T23:00:00Z",g:"L",t1:"פנמה",t2:"קרואטיה",v:"טורונטו"},
+{id:46,date:"2026-06-24",ko:"2026-06-24T02:00:00Z",g:"K",t1:"קולומביה",t2:"קונגו",v:"זפופן"},
+{id:47,date:"2026-06-24",ko:"2026-06-24T19:00:00Z",g:"B",t1:"שווייץ",t2:"קנדה",v:"ונקובר"},
+{id:48,date:"2026-06-24",ko:"2026-06-24T19:00:00Z",g:"B",t1:"בוסניה",t2:"קטאר",v:"סיאטל"},
+{id:49,date:"2026-06-24",ko:"2026-06-24T22:00:00Z",g:"C",t1:"סקוטלנד",t2:"ברזיל",v:"מיאמי"},
+{id:50,date:"2026-06-24",ko:"2026-06-24T22:00:00Z",g:"C",t1:"מרוקו",t2:"האיטי",v:"אטלנטה"},
+{id:51,date:"2026-06-25",ko:"2026-06-25T01:00:00Z",g:"A",t1:"צ'כיה",t2:"מקסיקו",v:"מקסיקו סיטי"},
+{id:52,date:"2026-06-25",ko:"2026-06-25T01:00:00Z",g:"A",t1:"ד. אפריקה",t2:"ד. קוריאה",v:"מונטריי"},
+{id:53,date:"2026-06-25",ko:"2026-06-25T20:00:00Z",g:"E",t1:"קוראסאו",t2:"חוף השנהב",v:"פילדלפיה"},
+{id:54,date:"2026-06-25",ko:"2026-06-25T20:00:00Z",g:"E",t1:"אקוודור",t2:"גרמניה",v:"ניו ג'רזי"},
+{id:55,date:"2026-06-25",ko:"2026-06-25T23:00:00Z",g:"F",t1:"יפן",t2:"שוודיה",v:"ארלינגטון"},
+{id:56,date:"2026-06-25",ko:"2026-06-25T23:00:00Z",g:"F",t1:"תוניסיה",t2:"הולנד",v:"קנזס סיטי"},
+{id:57,date:"2026-06-26",ko:"2026-06-26T02:00:00Z",g:"D",t1:"טורקיה",t2:"ארה\"ב",v:"אינגלווד"},
+{id:58,date:"2026-06-26",ko:"2026-06-26T02:00:00Z",g:"D",t1:"פרגוואי",t2:"אוסטרליה",v:"סנטה קלרה"},
+{id:59,date:"2026-06-26",ko:"2026-06-26T19:00:00Z",g:"I",t1:"נורבגיה",t2:"צרפת",v:"פוקסבורו"},
+{id:60,date:"2026-06-26",ko:"2026-06-26T19:00:00Z",g:"I",t1:"סנגל",t2:"עיראק",v:"טורונטו"},
+{id:61,date:"2026-06-26",ko:"2026-06-26T22:00:00Z",g:"H",t1:"כף ורדה",t2:"סעודיה",v:"יוסטון"},
+{id:62,date:"2026-06-26",ko:"2026-06-26T22:00:00Z",g:"H",t1:"אורוגוואי",t2:"ספרד",v:"זפופן"},
+{id:63,date:"2026-06-27",ko:"2026-06-27T01:00:00Z",g:"G",t1:"מצרים",t2:"איראן",v:"סיאטל"},
+{id:64,date:"2026-06-27",ko:"2026-06-27T01:00:00Z",g:"G",t1:"ניו זילנד",t2:"בלגיה",v:"ונקובר"},
+{id:65,date:"2026-06-27",ko:"2026-06-27T21:00:00Z",g:"L",t1:"פנמה",t2:"אנגליה",v:"ניו ג'רזי"},
+{id:66,date:"2026-06-27",ko:"2026-06-27T21:00:00Z",g:"L",t1:"קרואטיה",t2:"גאנה",v:"פילדלפיה"},
+{id:67,date:"2026-06-27",ko:"2026-06-27T21:30:00Z",g:"K",t1:"קולומביה",t2:"פורטוגל",v:"מיאמי"},
+{id:68,date:"2026-06-27",ko:"2026-06-27T21:30:00Z",g:"K",t1:"קונגו",t2:"אוזבקיסטן",v:"אטלנטה"},
+{id:69,date:"2026-06-28",ko:"2026-06-28T00:00:00Z",g:"J",t1:"אלג'יריה",t2:"אוסטריה",v:"קנזס סיטי"},
+{id:70,date:"2026-06-28",ko:"2026-06-28T00:00:00Z",g:"J",t1:"ירדן",t2:"ארגנטינה",v:"ארלינגטון"}
+];
+const STAGES=["שלב הבתים","שמינית גמר","רבע גמר","חצי גמר","גמר 🏆"];
+const ADMIN_PASS="mundial2026";
+let user=null,preds={},allUsers={},results={},stage="שלב הבתים",adminOk=false,pending={};
+function dbS(p,v){return window.ST(window.RF(window.DB,p),v);}
+function dbL(p,cb){window.OV(window.RF(window.DB,p),s=>cb(s.val()));}
+document.addEventListener("fbReady",()=>{
+  dbL("users",d=>{allUsers=d||{};refresh();});
+  dbL("results",d=>{results=d||{};refresh();});
+  showView("home");
+});
+function refresh(){const a=document.querySelector(".view.active");if(!a)return;const id=a.id;if(id==="view-predict")renderM();else if(id==="view-leaderboard")renderL();else if(id==="view-admin"&&adminOk)renderA();}
+function showView(n){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById("view-"+n).classList.add("active");if(n==="leaderboard")renderL();if(n==="predict")renderH();window.scrollTo(0,0);}
+function enterName(){const n=document.getElementById("name-input").value.trim();if(!n){toast("⚠️ הכנס שם");return;}user=n;const e=allUsers[n];preds=e?{...(e.predictions||{})}:{};showView("predict");renderSB();renderM();renderH();}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&document.getElementById("view-home").classList.contains("active"))enterName();});
+function renderH(){if(!user)return;document.getElementById("pu").textContent=user;document.getElementById("pc").textContent=Object.keys(preds).length+" ניחושים";}
+function renderSB(){document.getElementById("stage-bar").innerHTML=STAGES.map(s=>`<button class="stage-btn${s===stage?" active":""}" onclick="setStage('${s}')">${s}</button>`).join("");}
+function setStage(s){stage=s;renderSB();renderM();}
+function isLk(m){return Date.now()>=new Date(m.ko).getTime()-3600000;}
+function toIL(iso){return new Date(iso).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jerusalem"});}
+function fmtD(d){const days=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"],months=["ינו'","פבר'","מרץ","אפר'","מאי","יוני","יולי","אוג'"],dt=new Date(d+"T12:00:00");return`יום ${days[dt.getDay()]}, ${dt.getDate()} ${months[dt.getMonth()]}`;}
+function renderM(){
+  const ms=MATCHES.filter(m=>stage==="שלב הבתים"?m.g:m.stage===stage);
+  const bd={};ms.forEach(m=>{(bd[m.date]=bd[m.date]||[]).push(m);});
+  let h="";
+  for(const[date,arr]of Object.entries(bd)){
+    h+=`<div class="date-hdr">${fmtD(date)}</div>`;
+    arr.forEach(m=>{
+      const lk=isLk(m),ch=preds[m.id],ac=results[m.id],ok=ac&&ch?ch===ac:null;
+      const kt=toIL(m.ko),bg=GC[m.g]||"#444";
+      let bc=lk?"#2a2a2a":"#222";if(ok===true)bc="#4ade8055";if(ok===false)bc="#f8717155";
+      function bc2(k){if(ch===k&&ok===true)return"cbtn ok";if(ch===k&&ok===false)return"cbtn err";if(ch===k)return"cbtn sel";return"cbtn";}
+      function ck(k){if(ch!==k)return"";if(ok===true)return'<span class="ccheck">✅</span>';if(ok===false)return'<span class="ccheck">❌</span>';return'<span class="ccheck">✓</span>';}
+      const dis=lk?"disabled":"";
+      h+=`<div class="match-card" style="border-color:${bc}">
+        <div class="match-meta"><span class="gbadge" style="background:${bg}">בית ${m.g}</span><span class="mtime${lk?" lk":""}">${lk?"🔒":"⏰"} ${kt} · ${m.v}</span></div>
+        <div class="choices">
+          <button class="${bc2("1")}" ${dis} onclick="pick(${m.id},'1')">${ck("1")}<span class="cflag">${F(m.t1)}</span><span class="cname">${m.t1}</span><span class="clabel">ניצחון 1</span></button>
+          <button class="${bc2("X")}" ${dis} onclick="pick(${m.id},'X')">${ck("X")}<span class="cflag">🤝</span><span class="cname">תיקו</span><span class="clabel">X</span></button>
+          <button class="${bc2("2")}" ${dis} onclick="pick(${m.id},'2')">${ck("2")}<span class="cflag">${F(m.t2)}</span><span class="cname">${m.t2}</span><span class="clabel">ניצחון 2</span></button>
+        </div>
+        ${ac?`<div class="rrow ${ok?"rok":"rerr"}">${ok?"✅ ניחשת נכון!":"❌ תוצאה: "+(ac==="1"?m.t1:ac==="2"?m.t2:"תיקו")}</div>`:""}
+        ${lk&&!ac?'<div class="lknote">🔒 המשחק נעול</div>':""}
+      </div>`;
+    });
+  }
+  if(!h)h='<div class="spin">אין משחקים בשלב זה</div>';
+  document.getElementById("mc").innerHTML=h;renderH();
+}
+function pick(id,c){const m=MATCHES.find(x=>x.id===id);if(!m||isLk(m)){toast("🔒 המשחק נעול");return;}preds[id]=c;renderM();}
+async function savePreds(){if(!user)return;try{await dbS(`users/${user}`,{predictions:preds,savedAt:new Date().toISOString()});toast("✅ נשמר!");}catch(e){toast("❌ שגיאה");}}
+function sendWA(){const fl=MATCHES.filter(m=>preds[m.id]);if(!fl.length){toast("⚠️ לא ניחשת שום משחק");return;}let msg=`⚽ ניחושי מונדיאל 2026 – ${user}\n\n`;fl.forEach(m=>{const c=preds[m.id],l=c==="1"?`1️⃣ ${m.t1}`:c==="2"?`2️⃣ ${m.t2}`:"🤝 תיקו";msg+=`${F(m.t1)}${m.t1} נגד ${m.t2}${F(m.t2)}: ${l}\n`;});msg+=`\nסה"כ: ${fl.length} ניחושים`;window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,"_blank");}
+function renderL(){const b=[];for(const[n,d]of Object.entries(allUsers)){let c=0,t=0;for(const[mid,ch]of Object.entries(d.predictions||{})){const ac=results[mid];if(ac){t++;if(ch===ac)c++;}}b.push({n,c,t,cnt:Object.keys(d.predictions||{}).length});}b.sort((a,b)=>b.c-a.c||b.t-a.t);let h="";if(!b.length){h='<div class="spin">אין משתתפים עדיין</div>';}else{const md=["🥇","🥈","🥉"],bg=["#ffd70018","#c0c0c015","#cd7f3215"];b.forEach((u,i)=>{h+=`<div class="lrow" style="background:${bg[i]||"#ffffff06"}"><div class="lrank">${md[i]||"#"+(i+1)}</div><div class="linfo"><div class="lname">${u.n}</div><div class="lsub">${u.cnt} ניחושים</div></div><div class="lscore"><span class="snum">${u.c}</span><span class="stot">/${u.t}</span><div class="slbl">נכונות</div></div></div>`;});}document.getElementById("lc").innerHTML=h;}
+function adminLogin(){const p=document.getElementById("ap").value;if(p!==ADMIN_PASS){toast("❌ סיסמה שגויה");return;}adminOk=true;renderA();}
+function renderA(){const gm=MATCHES.filter(m=>m.g);let h='<p style="color:#888;text-align:center;margin-bottom:16px;font-size:13px">1 = קבוצה ראשונה | X = תיקו | 2 = קבוצה שנייה</p>';gm.forEach(m=>{const cur=pending[m.id]||results[m.id];h+=`<div class="arow"><div class="ainfo"><div class="ateams">${F(m.t1)}${m.t1} vs ${m.t2}${F(m.t2)}</div><div class="ameta">${fmtD(m.date)} · בית ${m.g}</div></div><div class="abtns">${["1","X","2"].map(o=>`<button class="obtn${cur===o?" sel":""}" onclick="setR(${m.id},'${o}')">${o}</button>`).join("")}</div></div>`;});h+=`<button class="btn-p" style="margin-top:24px" onclick="saveR()">💾 שמור תוצאות</button>`;document.getElementById("ac").innerHTML=h;}
+function setR(id,v){pending[id]=v;renderA();}
+async function saveR(){try{const m={...results,...pending};await dbS("results",m);pending={};toast("✅ תוצאות נשמרו!");}catch(e){toast("❌ שגיאה");}}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3500);}
+</script>
+</body>
+</html>
+
+
+
+ 
